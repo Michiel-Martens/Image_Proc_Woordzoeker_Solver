@@ -56,6 +56,7 @@ python -m tools.maak_testset --per-conditie 20 --seed 2026
 python -m tools.evalueer
 python -m tools.evalueer_stap3_4
 python -m tools.evalueer_stap5_7
+python -m tools.evalueer_fotos
 python -m unittest
 ```
 
@@ -71,4 +72,5 @@ lettertypes uit `C:/Windows/Fonts`; het programma zelf heeft die niet nodig.
   [4](woordzoeker/raster.py), [5](woordzoeker/herkenning.py), [6](woordzoeker/zoeken.py),
   [7](woordzoeker/markeren.py), [hoofdprogramma](scanner.py)
 - Meten: [testset](tools/maak_testset.py), [lettermodel](tools/maak_letters.py), [stap 1-2](tools/evalueer.py),
-  [stap 3-4](tools/evalueer_stap3_4.py), [stap 5-7](tools/evalueer_stap5_7.py)
+  [stap 3-4](tools/evalueer_stap3_4.py), [stap 5-7](tools/evalueer_stap5_7.py),
+  [echte foto's](tools/evalueer_fotos.py) op de foto's in [TestFotos](TestFotos)

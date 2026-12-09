@@ -5,8 +5,9 @@
 
 ## Hoe geëvalueerd
 
-> **Opgelet:** alle cijfers komen van gesimuleerde foto's, ook de condities `echt_*`. Daar is de
-> puzzel echt, maar de camera gesimuleerd. Metingen op echte camerabeelden volgen nog.
+> **Opgelet:** de cijfers per stap komen van gesimuleerde foto's, ook de condities `echt_*`. Daar is de
+> puzzel echt, maar de camera gesimuleerd. Een eerste meting op echte foto's staat onder
+> [Echte foto's](#echte-fotos).
 
 [`tools/maak_testset.py`](../tools/maak_testset.py) rendert pagina's en bekijkt ze via een gesimuleerde
 pinhole-camera (1280×720). Zo zijn de hoekpunten en lettercentra exact bekend. Elke conditie voegt één
@@ -163,6 +164,33 @@ Aandeel woorden dat juist gemarkeerd wordt, van camerabeeld tot markering. Een g
 
 De twee zwakste condities zijn te vermijden in het gebruik: geen vinger over het kader, en een scherpe foto nemen.
 
+## Echte foto's
+
+Twee foto's met een gsm van een woordzoeker op een laptopscherm, in [`TestFotos/`](../TestFotos). Meten met
+`python -m tools.evalueer_fotos`.
+
+| Foto | Wat erop staat | Rooster | Letters juist | Woorden gevonden |
+|---|---|---|---|---|
+| test 2 | 16×16, schuin, scherp, moiré van het scherm | 16×16 juist | 256/256 (100%) | 20/20 (100%) |
+| test 1 | 16×21, sterk schuin, hele pagina met woordenlijst, onderaan rechts onscherp | 16×21 juist | niet geteld | 23/38 (61%) |
+
+Bij test 2 zijn de letters met de hand vergeleken met de foto. Bij test 1 zijn ze niet geteld: in de onscherpe
+hoek kunnen we de letters zelf niet met zekerheid lezen. Alle 23 gevonden woorden liggen op de juiste plaats.
+
+De 15 gemiste woorden van test 1 hebben twee oorzaken:
+
+- **IJ in één vakje.** Deze puzzel zet "IJ" als één letter in een cel, zoals in Nederlandse puzzelboekjes
+  gebruikelijk is. Ons programma kent enkel A-Z. 6 van de 15 gemiste woorden bevatten IJ (BIJROLLEN, HUWELIJK,
+  LORETTA SCHRIJVER, TERUGKIJKEN, VRIJWILLIGERSWERK, WENDY VAN DIJK). Alternatief: een extra klasse "IJ" in het
+  lettermodel en IJ als één teken behandelen in stap 6.
+- **Onscherpte.** De gsm stelde scherp op het midden; de rechteronderhoek van het rooster ligt buiten de
+  scherptediepte. Daar leest stap 5 veel letters fout. De andere 9 gemiste woorden lopen vermoedelijk door die
+  hoek (niet nagegaan, want de oplossing van deze puzzel hebben we niet).
+
+Twee foto's zijn te weinig om een percentage op te baseren, maar ze bevestigen de simulatie: rooster, perspectief en
+raster werken op echte foto's, en onscherpte is de zwakste schakel (zoals `bewegingsonscherpte` en `onscherp`
+in de testset).
+
 ## Besluit
 
 De keten haalt 95,8% op gesimuleerde foto's met lettertypes die ze nooit zag, en minstens 99,2% op onze eigen puzzels.
@@ -175,5 +203,6 @@ De belangrijkste afwijkingen van de proposal, telkens op basis van metingen:
 | 4 | clustering | regelmatig rooster | 96,5% → 100% juist |
 | 5 | templates | templates + HOG-k-NN | 64,2% → 80,1% foutloze roosters |
 
-**Wat nog ontbreekt:** een meting op echte foto's. De simulatie kent geen weerspiegeling, gekreukt papier,
-kleurzweem of echte autofocus, dus verwacht daar lagere cijfers.
+**Wat nog ontbreekt:** een grotere meting op echte foto's, ook van papier. De simulatie kent geen weerspiegeling,
+gekreukt papier, kleurzweem of echte autofocus; de twee echte foto's tot nu toe bevestigen dat onscherpte daar
+het grootste probleem is.

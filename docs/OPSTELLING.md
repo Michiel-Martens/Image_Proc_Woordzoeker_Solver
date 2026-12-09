@@ -229,6 +229,8 @@ de hoeken worden teruggeschaald en het rechttrekken gebruikt het volledige beeld
 - **Bewegingsonscherpte** splitst letters (75% als één component). Neem dus een scherpe foto.
 - **Dunne lettertypes** zoals Courier: 92,8% van de letters juist. Alternatief: hogere cameraresolutie of dichterbij.
 - **Korte woorden** (minder dan 5 letters) verdragen geen enkele leesfout.
+- **IJ in één vakje**, zoals in Nederlandse puzzelboekjes, wordt niet herkend: het lettermodel kent enkel A-Z.
+  Op een echte foto kostte dat 6 van de 38 woorden. Alternatief: een klasse "IJ" toevoegen.
 
 ## OpenCV-versie
 
