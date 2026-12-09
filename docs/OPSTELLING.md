@@ -2,7 +2,8 @@
 
 [Terug naar de hoofdreadme](../README.md) · [Resultaten](RESULTATEN.md)
 
-De cijfers hieronder komen uit de [volledige meting](meting_stap1_2.md) op de gesimuleerde testset.
+De cijfers hieronder komen uit de volledige metingen op de gesimuleerde testset: [stap 1-2](meting_stap1_2.md),
+[stap 3-4](meting_stap3_4.md) en [stap 5-7](meting_stap5_7.md).
 
 ## Aannames
 
@@ -10,6 +11,37 @@ De cijfers hieronder komen uit de [volledige meting](meting_stap1_2.md) op de ge
   `Woordzoekers/` hebben enkel een dun kader.
 - De cellen zijn vierkant.
 - Het volledige kader is in beeld en de puzzel staat ongeveer rechtop (minder dan 45° gedraaid).
+
+## Overzicht van de gebruikte technieken
+
+Per soort image processing-techniek: wat ze doet en in welke stap. De keuze en de geprobeerde alternatieven staan
+telkens bij die stap hieronder.
+
+| Soort | Techniek | Wat ze doet | Stap |
+|---|---|---|---|
+| Voorbewerking | grijswaarden, Gaussische vervaging | kleur en ruis wegnemen; alle stappen werken op grijswaarden | alle |
+| | verkleinen | foto's breder dan 1280 px verkleinen voor het zoeken (zie [Grote foto's](#grote-fotos)) | 1 |
+| | achtergrondcorrectie | closing wist de inkt uit, vervaging geeft de belichting; het beeld wordt daardoor gedeeld | 3 |
+| | normaliseren | elke letter uitsnijden en schalen tot 32×32 met behoud van verhouding | 5 |
+| Segmentatie | adaptieve threshold | drempel per omgeving: kader blijft zichtbaar in schaduw | 1 |
+| | Otsu | één automatische drempel na de achtergrondcorrectie | 3 |
+| | connected components | elke samenhangende inktvlek wordt een kandidaat-letter | 3 |
+| Morfologie | closing | papier zonder inkt schatten (achtergrondcorrectie) | 3 |
+| | opening met lange kernels | houdt enkel lange lijnen over, die van de inkt afgetrokken worden | 3 |
+| Contouren en vorm | contourdetectie, polygoonbenadering | gesloten, convexe vierhoeken als kandidaat-kader | 1 |
+| | inhoudscontrole | kiest de vierhoek die periodiek en gevuld is, niet de grootste | 1 |
+| | lijnfit op randpixels | rechte per zijde bij elke hoek, snijpunt = precieze hoek | 1 |
+| Geometrie | homografie, perspectieftransformatie | het schuin gefotografeerde rooster rechttrekken | 2 |
+| | inverse homografie | markeringen terug naar de originele foto, zonder die opnieuw te interpoleren | 7 |
+| Signaalanalyse | autocorrelatie | celafstand uit het herhalende inktprofiel, voor de juiste verhouding | 2, 3 |
+| | roosterfit | regelmatig rooster plus kwadratische verfijning op de letterposities | 4 |
+| Kenmerken en herkenning | template matching (NCC) | vergelijken met een gemiddelde letter per lettertype | 5 |
+| | HOG + k-NN | vorm als histogram van gradiëntrichtingen, 7 dichtste voorbeelden | 5 |
+| | combinatie | templates beslissen, k-NN geeft de doorslag bij bijna gelijke scores | 5 |
+| Tekenen | capsules met anti-aliasing | afgeronde omtrek per woord, een foto per gevonden woord | 7 |
+
+Stap 6 (woorden zoeken in 8 richtingen) is zelf geen beeldverwerking, maar gebruikt wel de scores van stap 5 om
+een beperkt aantal leesfouten toe te laten.
 
 ## Stap 1: rooster vinden
 
