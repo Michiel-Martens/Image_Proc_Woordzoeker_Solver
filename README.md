@@ -18,6 +18,8 @@ er een foto bij met dat woord en alle vorige gemarkeerd. De nadruk ligt op de im
 | 6. Woorden zoeken | 8 richtingen, met beperkte fouttolerantie |
 | 7. Markeren | inverse homografie naar het originele beeld |
 
+Een uitleg per techniek staat in [docs/METHODES.md](docs/METHODES.md).
+
 ## Demo
 
 ![Markeringen per woord](docs/afbeeldingen/stap7.jpg)
@@ -64,6 +66,7 @@ lettertypes uit `C:/Windows/Fonts`; het programma zelf heeft die niet nodig.
 
 ## Links
 
+- [Image processing-methodes](docs/METHODES.md): welke technieken gebruiken we, waar en waarom?
 - [Opstelling](docs/OPSTELLING.md): wat hebben we geprobeerd, waarom en hoe?
 - [Resultaten](docs/RESULTATEN.md): hoe hebben we geëvalueerd en wat zijn de resultaten?
 - Code per stap: [1](woordzoeker/rooster.py), [2](woordzoeker/perspectief.py), [3](woordzoeker/letters.py),
